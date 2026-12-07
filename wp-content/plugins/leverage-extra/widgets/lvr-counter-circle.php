@@ -6,7 +6,6 @@ use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
 use Elementor\Group_Control_Border;
-use Elementor\Core\Schemes;
 
 class LVR_Counter_Circle extends Widget_Base {
 

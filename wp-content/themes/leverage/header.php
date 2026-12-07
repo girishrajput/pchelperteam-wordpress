@@ -56,26 +56,26 @@ if ( function_exists( 'ACF' ) ) {
 		}
 
 		// Call to Action
-		if ( array_key_exists( 'social_networks', $header_default ) ) {
+		if ( array_key_exists( 'call_to_action', $header_default ) ) {
 			if ( $header_default['call_to_action'] )    { $navbar_call_to_action = 'd-sm-inline-block'; } else { $navbar_call_to_action = 'd-sm-none'; }
 		}
-		if ( array_key_exists( 'social_networks', $header_responsive ) ) {
+		if ( array_key_exists( 'call_to_action', $header_responsive ) ) {
 			if ( $header_responsive['call_to_action'] ) { $navbar_call_to_action .= ' d-inline-block';  } else { $navbar_call_to_action .= ' d-none';  }
 		}
 
 		// Custom Action
-		if ( array_key_exists( 'social_networks', $header_default ) ) {
+		if ( array_key_exists( 'custom_action', $header_default ) ) {
 			if ( $header_default['custom_action'] )    { $navbar_custom_action = 'd-sm-inline-block'; } else { $navbar_custom_action = 'd-sm-none'; }
 		}
-		if ( array_key_exists( 'social_networks', $header_responsive ) ) {
+		if ( array_key_exists( 'custom_action', $header_responsive ) ) {
 			if ( $header_responsive['custom_action'] ) { $navbar_custom_action .= ' d-inline-block';  } else { $navbar_custom_action .= ' d-none';  }
 		}
 
 		// Shop Cart
-		if ( array_key_exists( 'social_networks', $header_default ) ) {
+		if ( array_key_exists( 'shop_cart', $header_default ) ) {
 			if ( $header_default['shop_cart'] )    { $navbar_shop_cart = 'd-sm-inline-block'; } else { $navbar_shop_cart = 'd-sm-none'; }
 		}
-		if ( array_key_exists( 'social_networks', $header_responsive ) ) {
+		if ( array_key_exists( 'shop_cart', $header_responsive ) ) {
 			if ( $header_responsive['shop_cart'] ) { $navbar_shop_cart .= ' d-inline-block';  } else { $navbar_shop_cart .= ' d-none';  }
 		}
 	}
@@ -177,7 +177,7 @@ if ( function_exists( 'ACF' ) ) {
 					if ( get_field( 'logo_responsive', 'option' ) ) {
 
 						$logo_default_class = 'd-none d-sm-block';
-						$logo_responsive    = '<img src="'.esc_url( get_field( 'logo_responsive', 'option' ) ).'" alt="'.esc_attr( get_bloginfo( 'name' ) ).'" class="d-block d-sm-none ' . esc_attr( $invert) . '"/>';
+						$logo_responsive    = '<img src="'.esc_url( get_field( 'logo_responsive', 'option' ) ?: '' ).'" alt="'.esc_attr( get_bloginfo( 'name' ) ).'" class="d-block d-sm-none ' . esc_attr( $invert) . '"/>';
 
 					} else {
 						$logo_default_class = '';
@@ -345,7 +345,7 @@ if ( function_exists( 'ACF' ) ) {
 				if ( isset( $header_default['custom_action'] ) || isset( $header_responsive['custom_action'] ) ) :
 
 					$target = get_field( 'custom_target', 'option' );
-					$url    = null;
+					$url    = '';
 				
 					switch ( $target ) {
 						case 'Anchor Link':
@@ -368,7 +368,7 @@ if ( function_exists( 'ACF' ) ) {
 
 				<ul class="navbar-nav custom <?php echo esc_attr( $navbar_custom_action ); ?>">
 					<li class="nav-item">
-						<a href="<?php echo esc_url( $url ); ?>" <?php if ( $target == 'External Link' ) { echo esc_attr( 'target="_blank"' ); } ?> class="nav-link <?php if ( $target == 'Anchor Link' ) { echo esc_attr( 'smooth-anchor' ); } ?>">
+						<a href="<?php echo esc_url( $url ?? '' ); ?>" <?php if ( $target == 'External Link' ) { echo esc_attr( 'target="_blank"' ); } ?> class="nav-link <?php if ( $target == 'Anchor Link' ) { echo esc_attr( 'smooth-anchor' ); } ?>">
 							
 							<?php if ( get_field( 'custom_icon_style', 'option' ) == 'Line Icon' && get_field( 'custom_icon', 'option' ) ) : ?>
 								<i class="icon-<?php the_field( 'custom_icon', 'option' ); ?>"></i>
@@ -422,7 +422,7 @@ if ( function_exists( 'ACF' ) ) {
 				if ( isset( $header_default['call_to_action'] ) || isset( $header_responsive['call_to_action'] ) ) :
 
 					$target = get_field( 'button_target', 'option' );
-					$url    = null;
+					$url    = '';
 				
 					switch ( $target ) {
 						case 'Anchor Link':
@@ -445,7 +445,7 @@ if ( function_exists( 'ACF' ) ) {
 
 				<ul class="navbar-nav action <?php echo esc_attr( $navbar_call_to_action ); ?>">
 					<li class="nav-item ml-3">
-						<a href="<?php echo esc_url( $url ); ?>" <?php if ( $target == 'External Link' ) { echo esc_attr( 'target="_blank"' ); } ?> class="<?php if ( $target == 'Anchor Link' ) { echo esc_attr( 'smooth-anchor' ); } ?> btn ml-lg-auto <?php if ( $button_mode === 'outlined' ) { echo 'dark-button'; } else { echo 'primary-button'; } ?>">
+						<a href="<?php echo esc_url( $url ?? '' ); ?>" <?php if ( $target == 'External Link' ) { echo esc_attr( 'target="_blank"' ); } ?> class="<?php if ( $target == 'Anchor Link' ) { echo esc_attr( 'smooth-anchor' ); } ?> btn ml-lg-auto <?php if ( $button_mode === 'outlined' ) { echo 'dark-button'; } else { echo 'primary-button'; } ?>">
 						
 							<?php if ( get_field( 'button_icon_style', 'option' ) == 'Line Icon' && get_field( 'button_icon', 'option' ) ) : ?>
 								<i class="icon-<?php the_field( 'button_icon', 'option' ); ?>"></i>

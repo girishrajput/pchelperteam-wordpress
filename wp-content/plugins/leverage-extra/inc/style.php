@@ -10,7 +10,6 @@ use Elementor\Controls_Manager;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Typography;
 use Elementor\Group_Control_Background;
-use Elementor\Core\Schemes;
 
 function add_slider_style_control( $obj, $wrapper ) {
 
@@ -807,7 +806,6 @@ function add_heading_style_control( $obj, $name = 'heading', $title = 'Heading',
       [
         'name' => $name . '_typography',
         'selector' => '{{WRAPPER}} ' . $class,
-        'scheme' => Schemes\Typography::TYPOGRAPHY_1,
       ]
     );
     
@@ -852,7 +850,6 @@ function add_heading_gradient_style_control( $obj, $name = 'heading', $title = '
       [
         'name' => $name . '_typography',
         'selector' => '{{WRAPPER}} ' . $class,
-        'scheme' => Schemes\Typography::TYPOGRAPHY_1,
       ]
     );
 
@@ -1149,10 +1146,9 @@ function add_button_style_control( $obj, $name, $title, $condition, $class ) {
       [
         'name' => $name . '_typography',
         'selector' => '{{WRAPPER}} ' . $class,
-        'scheme' => Schemes\Typography::TYPOGRAPHY_2,
       ]
     );
-    
+
     $obj->start_controls_tabs(
       $name . '_tabs'
       );
@@ -1351,10 +1347,9 @@ function add_primary_button_style_control( $obj, $name, $title, $condition, $cla
       [
         'name' => $name . '_typography',
         'selector' => '{{WRAPPER}} ' . $class,
-        'scheme' => Schemes\Typography::TYPOGRAPHY_2,
       ]
     );
-    
+
     $obj->start_controls_tabs(
       $name . '_tabs'
       );
@@ -1494,10 +1489,9 @@ function add_dark_button_style_control( $obj, $name, $title, $condition, $class 
       [
         'name' => $name . '_typography',
         'selector' => '{{WRAPPER}} ' . $class,
-        'scheme' => Schemes\Typography::TYPOGRAPHY_2,
       ]
     );
-    
+
     $obj->start_controls_tabs(
       $name . '_tabs'
       );
@@ -2234,10 +2228,9 @@ function add_filter_style_control( $obj, $name, $title, $class, $class_active ) 
       [
         'name' => $name . '_typography',
         'selector' => '{{WRAPPER}} ' . $class,
-        'scheme' => Schemes\Typography::TYPOGRAPHY_2,
       ]
     );
-    
+
     $obj->start_controls_tabs(
       $name . '_tabs'
       );
@@ -2476,7 +2469,6 @@ function add_field_style_control( $obj ) {
       [
         'name' => 'field_typography',
         'selector' => '{{WRAPPER}} input:not([type="button"]):not([type="submit"]), {{WRAPPER}} textarea, {{WRAPPER}} select',
-        'scheme' => Schemes\Typography::TYPOGRAPHY_2,
       ]
     );
     

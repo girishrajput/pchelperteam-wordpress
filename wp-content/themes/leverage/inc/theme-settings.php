@@ -20,6 +20,7 @@ function leverage_acf_json_load_point( $paths ) {
 	return $paths;    
 }
 
+function leverage_register_acf_options_pages() {
 if ( function_exists( 'acf_add_options_page' ) && function_exists( 'acf_add_options_sub_page' ) ) {
 
 	acf_add_options_page(array(
@@ -121,6 +122,8 @@ if ( function_exists( 'acf_add_options_page' ) && function_exists( 'acf_add_opti
 			'parent_slug' => 'theme-settings'
 	) );
 }
+}
+add_action( 'acf/init', 'leverage_register_acf_options_pages' );
 
 function leverage_disable_acf_item() {
 	if ( function_exists( 'ACF' ) ) {

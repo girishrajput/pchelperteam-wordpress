@@ -307,7 +307,7 @@ if ( function_exists( 'ACF' ) ) : ?>
 										?>
 
 										<li class="nav-item">
-											<a href="<?php echo esc_url( $url ); ?>" <?php if ( $target == 'External Link' ) { echo esc_attr( 'target="_blank"' ); } ?> class="nav-link <?php if ( $target == 'Anchor Link' ) { echo esc_attr( 'smooth-anchor' ); } ?>">
+											<a href="<?php echo esc_url( $url ?? '' ); ?>" <?php if ( $target == 'External Link' ) { echo esc_attr( 'target="_blank"' ); } ?> class="nav-link <?php if ( $target == 'Anchor Link' ) { echo esc_attr( 'smooth-anchor' ); } ?>">
 
 												<?php if ( $link['icon_style'] == 'Line Icon' && $link['icon'] ) : ?>
 													<i class="icon-<?php echo esc_attr( $link['icon'] ); ?> mr-2"></i>
@@ -347,7 +347,7 @@ if ( function_exists( 'ACF' ) ) : ?>
 									?>
 									
 									<li class="nav-item">
-										<a href="<?php echo esc_url( $url ); ?>" <?php if ( $target == 'External Link' ) { echo esc_attr( 'target="_blank"' ); } ?> class="<?php if ( $target == 'Anchor Link' ) { echo esc_attr( 'smooth-anchor' ); } ?> mt-4 btn mr-auto ml-auto ml-lg-0 <?php if ( $button_mode === 'outlined' ) { echo 'dark-button'; } else { echo 'primary-button'; } ?>" <?php if ( $button_mode === 'outlined' ) { echo 'style="background-color: '.esc_attr( get_field( 'footer_background_color', 'option' ) ).'"'; } ?>>
+										<a href="<?php echo esc_url( $url ?? '' ); ?>" <?php if ( $target == 'External Link' ) { echo esc_attr( 'target="_blank"' ); } ?> class="<?php if ( $target == 'Anchor Link' ) { echo esc_attr( 'smooth-anchor' ); } ?> mt-4 btn mr-auto ml-auto ml-lg-0 <?php if ( $button_mode === 'outlined' ) { echo 'dark-button'; } else { echo 'primary-button'; } ?>" <?php if ( $button_mode === 'outlined' ) { echo 'style="background-color: '.esc_attr( get_field( 'footer_background_color', 'option' ) ).'"'; } ?>>
 											
 											<?php if ( get_sub_field( 'button_icon_style', 'option' ) == 'Line Icon' && get_sub_field( 'button_icon', 'option' ) ) : ?>
 												<i class="icon-<?php the_sub_field( 'button_icon', 'option' ); ?>"></i>
@@ -410,7 +410,7 @@ if ( function_exists( 'ACF' ) ) : ?>
 											}	
 										?>
 
-										<a href="<?php echo esc_url( $url ); ?>" <?php if ( $target == 'External Link' ) { echo esc_attr( 'target="_blank"' ); } ?> class="badge tag <?php if ( $target == 'Anchor Link' ) { echo esc_attr( 'smooth-anchor' ); } ?>">
+										<a href="<?php echo esc_url( $url ?? '' ); ?>" <?php if ( $target == 'External Link' ) { echo esc_attr( 'target="_blank"' ); } ?> class="badge tag <?php if ( $target == 'Anchor Link' ) { echo esc_attr( 'smooth-anchor' ); } ?>">
 											<?php echo leverage_translate( $tag['label'] ); ?>
 										</a>
 

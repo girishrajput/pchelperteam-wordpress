@@ -155,7 +155,7 @@ class Navwalker extends Walker_Nav_Menu
         $attributes = '';
         foreach ( $atts as $attr => $value ) {
             if ( ! empty( $value ) ) {
-                $value = ( 'href' === $attr ) ? esc_url($value, 'leverage') : esc_attr($value, 'leverage');
+                $value = ( 'href' === $attr ) ? esc_url( $value ) : esc_attr( $value );
                 $attributes .= ' ' . $attr . '="' . $value . '"';
             }
         }

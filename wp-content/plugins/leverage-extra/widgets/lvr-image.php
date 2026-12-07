@@ -6,7 +6,6 @@ use Elementor\Widget_Base;
 use Elementor\Utils;
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Border;
-use Elementor\Core\Schemes;
 
 class LVR_Image extends Widget_Base {
 
